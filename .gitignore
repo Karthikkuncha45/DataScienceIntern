@@ -1,0 +1,65 @@
+# =========================
+# Python
+# =========================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual Environment
+venv/
+env/
+.venv/
+
+my_task/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# =========================
+# Data Files (DO NOT PUSH)
+# =========================
+*.csv
+*.xlsx
+*.xls
+*.json
+*.txt
+
+# Your Generated Files (from screenshot)
+healthcare_posts*
+reddit_posts*
+scraped_tweets*
+tweets*
+twitter*
+facebook*
+flipkart*
+
+# =========================
+# Model / Serialized Files
+# =========================
+*.pkl
+*.joblib
+*.h5
+
+# =========================
+# Logs
+# =========================
+*.log
+
+# =========================
+# IDE
+# =========================
+.vscode/
+.idea/
+
+# =========================
+# OS / System
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# OneDrive Metadata
+# =========================
+*.tmp
+~$*

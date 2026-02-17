@@ -1,0 +1,31 @@
+import praw
+import openpyxl
+from openpyxl import Workbook
+
+# Set up Reddit API connection
+reddit = praw.Reddit(
+    client_id = 'xuSzzlasxFIiLL61DJ8mlQ',
+    client_secret = '26TeLo-8Yyrc5U0Dof-ArD3VUM-Ftg',
+    user_agent = 'Healthcare Data App by Ok_Position2904'
+    
+)
+
+# Specify the subreddit you want to collect posts from
+subreddit_name = 'your_subreddit_name'
+subreddit = reddit.subreddit(subreddit_name)
+
+# Load existing Excel file or create a new one
+try:
+    workbook = openpyxl.load_workbook('reddit_posts.xlsx')
+    sheet = workbook.active
+except FileNotFoundError:
+    workbook = Workbook()
+    sheet = workbook.active
+    sheet.append(['Title', 'Score', 'ID', 'Subreddit', 'URL', 'Num_comments'])
+
+# Fetch the posts and append them to the Excel file
+for post in subreddit.new(limit=10):  # You can increase the limit as needed
+    sheet.append([post.title, post.score, post.id, post.subreddit.display_name, post.url, post.num_comments])
+
+# Save the updated Excel file
+workbook.save('reddit_posts.xlsx')
